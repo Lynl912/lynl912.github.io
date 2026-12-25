@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lynn Li | Game Production & Cognitive Science</title>
+  <meta name="description" content="Lynn (Wanlin) Li — UCLA student exploring game production, narrative design, cognitive science and business analytics.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #c9e6f7;
+      --blue-dark: #528eae;
+      --pink: #f7d8e4;
+      --pink-dark: #d98ba9;
+      --yellow: #ffe9a8;
+      --orange: #f5b88d;
+      --cream: #fffdf9;
+      --ink: #303b48;
+      --muted: #74808b;
+      --white: #ffffff;
+      --border: #eae8e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 28px;
+    }
+
+    /* Navigation */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,253,249,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: auto;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--blue-dark);
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-dark);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 105px 0 90px;
+      background:
+        radial-gradient(circle at 85% 20%, #fbe2ec 0, transparent 27%),
+        radial-gradient(circle at 10% 85%, #dceffa 0, transparent 32%),
+        var(--cream);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--yellow);
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(45px, 7vw, 75px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 17px;
+    }
+
+    h1 span {
+      color: var(--blue-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--pink-dark);
+      font-weight: 700;
+      margin-bottom: 17px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 610px;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .btn-primary {
+      background: var(--blue-dark);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px #00000012;
+    }
+
+    .hero-note {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 35px #00000008;
+      transform: rotate(2deg);
+    }
+
+    .hero-note .big-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--pink-dark);
+    }
+
+    .hero-note p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-note hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .hero-note strong {
+      color: var(--blue-dark);
+    }
+
+    /* General sections */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-label {
+      color: var(--pink-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 37px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    /* Expertise */
+
+    .expertise {
+      background: white;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .expertise-card {
+      padding: 27px;
+      border-radius: 20px;
+      transition: 0.25s;
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .expertise-card:nth-child(1) { background: #e6f3fb; }
+    .expertise-card:nth-child(2) { background: #fceaf0; }
+    .expertise-card:nth-child(3) { background: #fff4d8; }
+
+    .expertise-card .number {
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0.55;
+    }
+
+    .expertise-card h3 {
+      font-size: 19px;
+      margin: 15px 0 10px;
+    }
+
+    .expertise-card p {
+      font-size: 13px;
+      color: #64717b;
+    }
+
+    /* Projects */
+
+    .projects {
+      background: var(--cream);
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px #0000000c;
+    }
+
+    .project-cover {
+      min-height: 190px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-blue { background: #d8ecf8; }
+    .cover-pink { background: #f8e0e9; }
+    .cover-yellow { background: #fff0c4; }
+    .cover-orange { background: #f9dfcb; }
+
+    .cover-decoration {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #40576b;
+      text-align: center;
+      padding: 25px;
+      line-height: 1.3;
+    }
+
+    .cover-decoration small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 10px;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-type {
+      color: var(--pink-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .project-content h3 {
+      font-size: 20px;
+      margin: 8px 0;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .project-content ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .project-links a:hover {
+      color: var(--pink-dark);
+    }
+
+    /* Experience */
+
+    .experience {
+      background: white;
+    }
+
+    .experience-list {
+      border-left: 2px solid var(--blue);
+      padding-left: 25px;
+      margin-left: 8px;
+    }
+
+    .experience-item {
+      position: relative;
+      padding-bottom: 30px;
+    }
+
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      background: var(--pink);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--pink-dark);
+    }
+
+    .experience-item h3 {
+      font-size: 17px;
+    }
+
+    .experience-item .role {
+      color: var(--blue-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .experience-item p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 7px;
+      max-width: 750px;
+    }
+
+    /* Skills */
+
+    .skills {
+      background: #edf6fb;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-group {
+      background: white;
+      padding: 24px;
+      border-radius: 18px;
+    }
+
+    .skill-group h3 {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      background: #edf3f7;
+      color: #536a7b;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tag:nth-child(3n+1) { background: #fce8ef; }
+    .tag:nth-child(3n+2) { background: #e4f2fa; }
+    .tag:nth-child(3n) { background: #fff2d5; }
+
+    /* Career interests */
+
+    .interests {
+      background: white;
+    }
+
+    .interest-box {
+      background: linear-gradient(120deg, #e4f2fa, #fceaf0);
+      border-radius: 22px;
+      padding: 35px;
+    }
+
+    .interest-box p {
+      color: #586976;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Contact */
+
+    .contact {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .contact .section-intro {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: white;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 750px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-note {
+        max-width: 350px;
+        transform: none;
+      }
+
+      .expertise-grid,
+      .project-list,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .nav-inner {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        gap: 9px;
+        font-size: 10px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .container {
+        padding: 0 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home">lynn.li ✿</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow">UCLA CLASS OF 2029 · PORTFOLIO</div>
+
+      <h1>Hi, I'm <span>Lynn.</span></h1>
+
+      <p class="hero-subtitle">
+        Game Producer · Narrative Designer · Cognitive Science Enthusiast
+      </p>
+
+      <p class="hero-description">
+        I'm Lynn (Wanlin) Li, a UCLA sophomore double-majoring in
+        Business Economics and Cognitive Science. I work at the
+        intersection of interactive storytelling, game production,
+        human cognition, and business analytics.
+
+        I love building experiences that bring people together —
+        whether through games, stories, or intelligent systems.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#projects">Explore My Work →</a>
+        <a class="btn btn-secondary" href="resume.pdf">View Resume ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-note">
+      <div class="big-number">03</div>
+      <p>Creative & analytical dimensions</p>
+      <hr>
+      <p><strong>Game Production</strong><br>Turning ideas into playable experiences.</p>
+      <hr>
+      <p><strong>Human Cognition</strong><br>Understanding how people think and interact.</p>
+      <hr>
+      <p><strong>Business & Analytics</strong><br>Connecting creative work with measurable impact.</p>
+    </div>
+
+  </div>
+</header>
+
+<!-- ABOUT / EXPERTISE -->
+<section class="expertise" id="about">
+  <div class="container">
+
+    <div class="section-label">What I bring to the table</div>
+    <h2 class="section-title">A little bit of everything.</h2>
+
+    <p class="section-intro">
+      I believe great interactive experiences require more than
+      good ideas. They need thoughtful production, compelling
+      storytelling, and an understanding of the people who play them.
+    </p>
+
+    <div class="expertise-grid">
+
+      <div class="expertise-card">
+        <div class="number">01 / PRODUCTION</div>
+        <h3>Game Production & Localization</h3>
+        <p>
+          Production roadmaps, sprint coordination, cross-functional
+          collaboration, English-Chinese localization, and
+          development pipeline management.
+        </p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="number">02 / STORYTELLING</div>
+        <h3>Narrative & Interactive Systems</h3>
+        <p>
+          Original RPG modules, branching narratives, tabletop
+          game mechanics, multiplayer event orchestration,
+          and visual storytelling.
+        </p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="number">03 / RESEARCH</div>
+        <h3>Analytics & Cognitive Science</h3>
+        <p>
+          Cognitive architecture, AI learning agents, quantitative
+          research, behavioral insights, and data-driven
+          user engagement.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+
+    <div class="section-label">Selected work</div>
+    <h2 class="section-title">Things I've helped create.</h2>
+
+    <p class="section-intro">
+      A collection of projects spanning game development,
+      tabletop storytelling, AI experimentation, and business analytics.
+      Each project represents a different way of solving problems
+      and creating experiences.
+    </p>
+
+    <div class="project-list">
+
+      <!-- PROJECT 1 -->
+      <article class="project-card">
+        <div class="project-cover cover-blue">
+          <div class="cover-decoration">
+            Let Me Be Water
+            <small>2D PSYCHOLOGICAL HORROR · GAME DEVELOPMENT</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">01 · Game Production</div>
+          <h3>Let Me Be Water</h3>
+
+          <p>
+            A 2D psychological horror puzzle game.
+            I serve as co-lead and game producer, bridging
+            creative direction and development execution.
+          </p>
+
+          <ul>
+            <li>Production roadmap and milestone tracking</li>
+            <li>Cross-functional team coordination</li>
+            <li>Narrative design and 2D art contribution</li>
+            <li>English-to-Simplified-Chinese localization</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="YOUR-DEMO-LINK">Play Demo ↗</a>
+            <a href="YOUR-TRAILER-LINK">Watch Trailer ↗</a>
+            <a href="YOUR-GITHUB-LINK">Development ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="project-card">
+        <div class="project-cover cover-pink">
+          <div class="cover-decoration">
+            Stories & Systems
+            <small>TABLETOP RPG · NARRATIVE DESIGN</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">02 · Narrative & Community</div>
+          <h3>TRPG Publishing & Live Events</h3>
+
+          <p>
+            Designing tabletop experiences and organizing
+            collaborative storytelling events across
+            different game systems and communities.
+          </p>
+
+          <ul>
+            <li>Original Mothership sci-fi module trilogy</li>
+            <li>Lead organizer for a 20-player CoC event</li>
+            <li>West Marches GM for an 80+ player community</li>
+            <li>Former operations lead in a 1,300+ member community</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="YOUR-MODULE-PDF">Module Preview ↗</a>
+            <a href="YOUR-EVENT-PHOTOS">Event Gallery ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project-card">
+        <div class="project-cover cover-yellow">
+          <div class="cover-decoration">
+            Cognitive Agent
+            <small>AI · LEARNING SYSTEMS · COGNITIVE SCIENCE</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">03 · AI & Cognitive Science</div>
+          <h3>Psych 85 Cognitive Architecture Agent</h3>
+
+          <p>
+            An experimental local study assistant built with
+            Roo Code, Gemini API, and VS Code, exploring
+            how cognitive architecture principles can improve
+            AI-assisted learning.
+          </p>
+
+          <ul>
+            <li>Persistent learning progress and study logs</li>
+            <li>Multi-document RAG summarization</li>
+            <li>Structured knowledge and error tracking</li>
+            <li>Exploration of hallucination reduction</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="YOUR-ARCHITECTURE-DIAGRAM">Architecture ↗</a>
+            <a href="YOUR-AGENT-GITHUB">Source Code ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4 -->
+      <article class="project-card">
+        <div class="project-cover cover-orange">
+          <div class="cover-decoration">
+            Data & People
+            <small>BUSINESS ANALYTICS · MARKETING</small>
+          </div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-type">04 · Business & Analytics</div>
+          <h3>Business Analytics & Industry Experience</h3>
+
+          <p>
+            Applying analytical thinking and communication
+            skills to customer research, marketing operations,
+            and luxury hospitality.
+          </p>
+
+          <ul>
+            <li>CR Land: 2,000+ survey entries cleaned and analyzed</li>
+            <li>China Resources Bank: Community marketing campaigns</li>
+            <li>St. Regis Shenzhen: CRM and campaign execution</li>
+            <li>Qualitative interviews and customer segmentation</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="YOUR-CASE-STUDY">Case Studies ↗</a>
+            <a href="YOUR-EXPERIENCE-DETAILS">More Details ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+
+    <div class="section-label">Where I've been</div>
+    <h2 class="section-title">Experience & Leadership.</h2>
+
+    <p class="section-intro">
+      A mix of creative production, business operations,
+      research outreach, and community leadership.
+    </p>
+
+    <div class="experience-list">
+
+      <div class="experience-item">
+        <h3>Let Me Be Water</h3>
+        <div class="role">Co-Lead & Game Producer</div>
+        <p>
+          Leading production coordination, narrative development,
+          art contribution, and localization for an independent
+          2D game project.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>CR Land — Snow Beer Town</h3>
+        <div class="role">Business Analytics & Research</div>
+        <p>
+          Cleaned and organized over 2,000 customer survey entries,
+          conducted qualitative research, and supported
+          customer segmentation.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>China Resources Bank</h3>
+        <div class="role">Marketing & Community Operations</div>
+        <p>
+          Supported community marketing campaigns, event
+          execution, hosting SOPs, and AI-assisted visual
+          communication workflows.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>St. Regis Shenzhen</h3>
+        <div class="role">Market & Communications Assistant</div>
+        <p>
+          Assisted with CRM management, Trip.com customer
+          communications, seasonal promotions, and
+          wedding expo marketing.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>Knowing Neurons</h3>
+        <div class="role">Translation & Outreach</div>
+        <p>
+          Contributing to science communication and
+          educational outreach through translation.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <h3>TRPG Communities & Events</h3>
+        <div class="role">Game Master & Community Organizer</div>
+        <p>
+          Organized original tabletop experiences, welcomed
+          new players, facilitated collaborative storytelling,
+          and supported large-scale community events.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+
+    <div class="section-label">My toolkit</div>
+    <h2 class="section-title">Skills & Languages.</h2>
+
+    <p class="section-intro">
+      A developing toolkit across technical, analytical,
+      creative, and communication disciplines.
+    </p>
+
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <h3>Programming & Data</h3>
+        <div class="tags">
+          <span class="tag">C++ (Basic)</span>
+          <span class="tag">Python (Developing)</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Data Cleaning</span>
+          <span class="tag">SQL (Basic)</span>
+          <span class="tag">Financial Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Game Development & AI</h3>
+        <div class="tags">
+          <span class="tag">Game Production</span>
+          <span class="tag">Sprint Management</span>
+          <span class="tag">Localization</span>
+          <span class="tag">Roo Code</span>
+          <span class="tag">Gemini API</span>
+          <span class="tag">Trados</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Creative & Design</h3>
+        <div class="tags">
+          <span class="tag">Narrative Writing</span>
+          <span class="tag">TRPG Design</span>
+          <span class="tag">2D Graphic Design</span>
+          <span class="tag">Concept Art</span>
+          <span class="tag">UI Wireframing</span>
+          <span class="tag">Canva</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">Mandarin — Native</span>
+          <span class="tag">English — Fluent</span>
+          <span class="tag">TOEFL 118</span>
+          <span class="tag">German — A2+</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREER INTERESTS -->
+<section class="interests">
+  <div class="container">
+
+    <div class="section-label">Looking ahead</div>
+    <h2 class="section-title">What I'm interested in.</h2>
+
+    <div class="interest-box">
+      <p>
+        I'm interested in opportunities where creative production,
+        player experience, storytelling, and analytical thinking
+        come together.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Associate Producer</span>
+        <span class="tag">Game Publishing</span>
+        <span class="tag">Product Marketing</span>
+        <span class="tag">Localization</span>
+        <span class="tag">Narrative Design</span>
+        <span class="tag">Player Insights</span>
+        <span class="tag">User Research</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-label">Say hello</div>
+    <h2 class="section-title">Let's make something meaningful.</h2>
+
+    <p class="section-intro">
+      Always happy to connect with fellow game developers,
+      storytellers, researchers, and people who enjoy
+      building interesting things.
+    </p>
+
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:YOUR-EMAIL">Email Me ↗</a>
+      <a class="btn btn-secondary" href="YOUR-LINKEDIN">LinkedIn ↗</a>
+      <a class="btn btn-secondary" href="https://github.com/YOUR-USERNAME">GitHub ↗</a>
+    </div>
+
+    <p style="margin-top:25px; color:#89939c; font-size:12px;">
+      Los Angeles, California · Shenzhen, China
+    </p>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Lynn (Wanlin) Li · Made with curiosity and a little bit of creativity.
+</footer>
+
+</body>
+</html>
