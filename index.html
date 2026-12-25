@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lynn (Wanlin) Li | Game Production, Cognitive Science &amp; Analytics</title>
-  <meta name="description" content="Lynn (Wanlin) Li — UCLA student double-majoring in Business Economics and Cognitive Science. Game Producer, Narrative Designer, and Business Analyst.">
+  <meta name="description" content="Lynn (Wanlin) Li — UCLA student double-majoring in Business Economics and Cognitive Science. Game Producer, Narrative Designer, and Cognitive Science student.">
   <!-- Google Fonts: Serif (Playfair Display & Lora) + Clean Sans for UI tags (DM Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,12 +117,27 @@
 
     /* Hero Section */
     .hero {
-      padding: 100px 0 85px;
+      position: relative;
+      isolation: isolate;
+      padding: 76px 0 72px;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 88% 20%, var(--pink-light) 0%, transparent 35%),
-        radial-gradient(circle at 12% 85%, var(--cobalt-light) 0%, transparent 40%),
-        var(--paper);
+        linear-gradient(rgba(25, 52, 151, 0.12), rgba(25, 52, 151, 0.12)),
+        url('ucla-bg.jpg') center 48% / cover no-repeat;
       border-bottom: 1px solid var(--border);
+    }
+
+    /* A pale, translucent panel sits above the UCLA photo for readability. */
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      padding: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.90);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 48px rgba(22, 38, 82, 0.16);
     }
 
     .hero-grid {
@@ -583,6 +598,7 @@
 
     /* Responsive Design */
     @media (max-width: 768px) {
+      .hero-card { padding: 28px 22px; }
       .hero-grid {
         grid-template-columns: 1fr;
       }
@@ -614,6 +630,21 @@
         font-size: 32px;
       }
     }
+
+    a:focus-visible {
+      outline: 3px solid var(--pink-eraser);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
   </style>
  </head>
  <body>
@@ -628,7 +659,9 @@
   </nav>
   <!-- HERO SECTION -->
   <header class="hero" id="home">
-   <div class="container hero-grid">
+   <div class="container">
+    <div class="hero-card">
+     <div class="hero-grid">
     <div>
      <div class="eyebrow">UCLA CLASS OF 2029 · PORTFOLIO</div>
      <h1>Hi, I'm <span>Lynn.</span></h1>
@@ -648,11 +681,12 @@
      <hr>
      <p><strong>Narrative &amp; Systems</strong>
       <br>
-      Published TTRPG author &amp; 20-person CoC event lead.</p>
+      Original TTRPG module author &amp; 20-person CoC event lead.</p>
      <hr>
      <p><strong>Analytics &amp; AI</strong>
       <br>
       Cognitive Architecture Agent &amp; 2,000+ survey analytics.</p>
+     </div>
     </div>
    </div>
   </header>
@@ -660,13 +694,13 @@
   <section class="expertise" id="about">
    <div class="container">
     <div class="section-label">What I bring to the table</div>
-    <h2 class="section-title">A interdisciplinary approach.</h2>
+    <h2 class="section-title">An interdisciplinary approach.</h2>
     <p class="section-intro">Great interactive experiences require more than creative ideas. They need structured production, compelling storytelling, and a deep understanding of human cognition and player behavior.</p>
     <div class="expertise-grid">
      <div class="expertise-card">
       <div class="number">01 / PRODUCTION &amp; L10N</div>
       <h3>Game Production &amp; Localization</h3>
-      <p>Production roadmaps, sprint coordination, cross-functional team management, English-to-Chinese localization, and development milestone tracking.</p>
+      <p>Production roadmaps, sprint coordination, cross-functional team management, planned English-to-Simplified-Chinese localization, and development milestone tracking.</p>
      </div>
      <div class="expertise-card">
       <div class="number">02 / STORYTELLING</div>
@@ -698,12 +732,12 @@
       <div class="project-content">
        <div class="project-type">01 · Game Production &amp; L10n</div>
        <h3>Let Me Be Water</h3>
-       <p>A 2D psychological horror puzzle game. As Co-Lead and Game Producer, I manage overall project planning, milestone deadlines, and narrative/art supervision.</p>
+       <p>A 2D psychological horror puzzle game. As Co-Lead and Game Producer, I coordinate the roadmap, milestones, cross-functional team, UI/UX and level design, and narrative/art contributions.</p>
        <ul>
         <li>Production roadmap &amp; sprint deadline enforcement</li>
         <li>Cross-functional leadership across dev, art &amp; writing</li>
         <li>Narrative supervision &amp; 2D concept art contributions</li>
-        <li>Full English-to-Simplified-Chinese localization (L10n)</li>
+        <li>Planned English-to-Simplified-Chinese localization (L10n)</li>
        </ul>
        <div class="project-links">
         <a href="#">Play Demo ↗</a> <a href="#">Watch Trailer ↗</a> <a href="#">Dev Roadmap ↗</a>
@@ -722,7 +756,7 @@
        <h3>TRPG Publishing &amp; Live Events</h3>
        <p>Designing tabletop experiences, publishing original sci-fi modules, and orchestrating complex multi-player immersive narrative events.</p>
        <ul>
-        <li>Author of sci-fi module trilogy for <em>Mothership RPG</em></li>
+        <li>Authoring an original sci-fi module trilogy for <em>Mothership RPG</em> (publication in progress)</li>
         <li>Lead Organizer for "Gatsby and the Great Race" (20-person CoC)</li>
         <li>West Marches GM for an 80+ player community</li>
         <li>Former Operations Lead for a 1,300+ member TRPG community</li>
@@ -742,12 +776,12 @@
       <div class="project-content">
        <div class="project-type">03 · AI &amp; Cognitive Architecture</div>
        <h3>Psych 85 Cognitive Agent</h3>
-       <p>A localized AI study assistant built with RooCode, Gemini API, and VS Code, leveraging Cognitive Architecture principles to optimize learning logic.</p>
+       <p>A localized AI study assistant built with RooCode, Gemini API, and VS Code, applying cognitive-architecture principles to structure learning workflows and track knowledge gaps.</p>
        <ul>
-        <li>Eliminated LLM hallucinations via cognitive architecture</li>
+        <li>Designed workflows and guardrails to reduce hallucinations and unsupported assumptions</li>
         <li>Integrated study log system &amp; progress tracking</li>
-        <li>Multi-document RAG summarization across course slides</li>
-        <li>Automated error-book generation for exam prep</li>
+        <li>Multi-document RAG summarization across course slides, notes, and exams</li>
+        <li>Progress logs, error tracking, and exam-prep review support</li>
        </ul>
        <div class="project-links">
         <a href="#">Architecture Diagram ↗</a> <a href="#">Source Code ↗</a>
@@ -789,7 +823,7 @@
      <div class="experience-item">
       <h3>Let Me Be Water (Student Studio Project)</h3>
       <div class="role">Co-Lead &amp; Game Producer | 2026 – Present</div>
-      <p>Leading production planning, sprint schedules, art/writing supervision, and Chinese localization for a multi-quarter 2D psychological horror game.</p>
+      <p>Leading roadmap and milestone planning, sprint tracking, cross-functional coordination, UI/UX and level design, narrative/art contributions, and planned English-to-Simplified-Chinese localization for a multi-quarter 2D psychological horror game.</p>
      </div>
      <div class="experience-item">
       <h3>China Resources Land (Snow Beer Town)</h3>
@@ -814,7 +848,7 @@
      <div class="experience-item">
       <h3>TRPG Communities &amp; UCLA Enigma</h3>
       <div class="role">Game Master &amp; Event Lead | 2023 – Present</div>
-      <p>Lead Organizer for 20-player CoC immersive event "Gatsby and the Great Race", West Marches DM for 80+ players, and former operations staff for 1,300+ member TRPG community.</p>
+      <p>Lead Organizer for the 20-player CoC event "Gatsby and the Great Race"; West Marches GM for 80+ players; staff member for Enigma UCLA (200+) and the Shenzhen TRPG Community (1,300+). Former SZHS Student Council President, where I helped reboot the New Year Gala for 300+ attendees.</p>
      </div>
     </div>
    </div>
@@ -829,13 +863,13 @@
      <div class="skill-group">
       <h3>Programming &amp; Data</h3>
       <div class="tags">
-       <span class="tag">C++ (Basic)</span> <span class="tag">Python (Developing)</span> <span class="tag">Advanced Excel</span> <span class="tag">Data Cleaning (2,000+ entries)</span> <span class="tag">SQL (Basic)</span> <span class="tag">HiMCM Math Modeling</span>
+       <span class="tag">C++ (Basic)</span> <span class="tag">Python (Developing)</span> <span class="tag">HTML / CSS</span> <span class="tag">Advanced Excel</span> <span class="tag">SQL (Basic)</span> <span class="tag">Data Cleaning (2,000+ entries)</span> <span class="tag">Financial Modeling</span>
       </div>
      </div>
      <div class="skill-group">
       <h3>Game Dev &amp; AI</h3>
       <div class="tags">
-       <span class="tag">Game Production (APM)</span> <span class="tag">Sprint Management</span> <span class="tag">Localization (L10n EN/ZH)</span> <span class="tag">RooCode</span> <span class="tag">Gemini API</span> <span class="tag">VS Code</span> <span class="tag">Trados</span>
+       <span class="tag">Game Production &amp; PM</span> <span class="tag">Sprint Management</span> <span class="tag">UI/UX Wireframing</span> <span class="tag">Localization (L10n EN/ZH, planned)</span> <span class="tag">RooCode</span> <span class="tag">Gemini API</span> <span class="tag">VS Code</span> <span class="tag">Trados</span>
       </div>
      </div>
      <div class="skill-group">
@@ -847,7 +881,7 @@
      <div class="skill-group">
       <h3>Languages &amp; Testing</h3>
       <div class="tags">
-       <span class="tag">Mandarin — Native</span> <span class="tag">English — Fluent (TOEFL 118)</span> <span class="tag">German — UCLA German 4 / A2+</span> <span class="tag">SAT 1600/1600</span> <span class="tag">GPA 3.8 / 4.0</span>
+       <span class="tag">Mandarin — Native</span> <span class="tag">English — Fluent (TOEFL 118)</span> <span class="tag">German — UCLA German 4 / A2+</span> <span class="tag">GPA 3.8 / 4.0</span> <span class="tag">SAT 1600 / 1600</span> <span class="tag">IBDP 43 / 45</span>
       </div>
      </div>
     </div>
